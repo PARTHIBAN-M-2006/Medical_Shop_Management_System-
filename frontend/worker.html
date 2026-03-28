@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Worker Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<script>
+  if (localStorage.getItem("role") !== "worker") {
+    window.location.href = "index.html";
+  }
+</script>
+
+<body>
+
+<div class="navbar">
+  <h2>Worker Dashboard</h2>
+  <button onclick="logout()">Logout</button>
+</div>
+<div class="card">
+  <h3>Add Item to Bill</h3>
+
+  <input type="text" id="product" list="medicine-list" placeholder="Start typing to search..." oninput="autoCalcPrice()" autocomplete="off">
+  <datalist id="medicine-list">
+    <option value="Paracetamol">
+    <option value="Dolo 650">
+    <option value="Crocin">
+    <option value="Azithromycin 500mg">
+    <option value="Pantocid DSR">
+    <option value="Cetirizine">
+    <option value="Allegra 120mg">
+    <option value="Calpol 500mg">
+    <option value="Monocef-O 200mg">
+    <option value="Ascoril LS Syrup">
+    <option value="Vicks Action 500">
+    <option value="Volini Gel">
+    <option value="Combiflam">
+    <option value="Digene">
+    <option value="Ecosprin 75">
+    <option value="Amoxicillin 250mg">
+    <option value="Telmisartan 40mg">
+    <option value="Amlodipine 5mg">
+    <option value="Metformin 500mg">
+    <option value="Atorvastatin 10mg">
+    <option value="Omeprazole 20mg">
+    <option value="Domperidone 10mg">
+    <option value="Ibuprofen 400mg">
+    <option value="Aspirin 75mg">
+    <option value="Levocetirizine 5mg">
+    <option value="Vitamin C (Limcee)">
+    <option value="Becosules Capsule">
+    <option value="Zincovit Tablet">
+    <option value="Shelcal 500">
+    <option value="Benadryl Syrup">
+    <option value="Gaviscon Syrup">
+    <option value="Ondansetron 4mg">
+    <option value="Loperamide 2mg">
+    <option value="Metronidazole 400mg">
+    <option value="Ciprofloxacin 500mg">
+  </datalist>
+
+  <input type="number" id="quantity" placeholder="Quantity" oninput="autoCalcPrice()">
+
+  <input type="number" id="price" placeholder="Total Price" readonly>
+
+  <button onclick="addToBill()">Add to Bill</button>
+</div>
+
+<div class="card" id="currentBillSection" style="display: none; margin-top: 20px;">
+  <h3>Current Bill Preview</h3>
+  <table id="billTable">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="billTableBody"></tbody>
+    <tfoot>
+      <tr>
+        <th colspan="2" style="text-align: right;">Grand Total:</th>
+        <th id="grandTotal">Rs. 0</th>
+        <th></th>
+      </tr>
+    </tfoot>
+  </table>
+  <br>
+  <div style="display: flex; gap: 10px;">
+    <button onclick="submitBill()" style="background: #28a745; flex: 2;">Generate Bill (Save)</button>
+    <button onclick="downloadCSV()" style="background: #17a2b8; flex: 1;">Download CSV</button>
+    <button onclick="printBill()" style="background: #ffc107; color: #000; flex: 1;">Print / PDF</button>
+  </div>
+</div>
+
+
+<div class="container">
+
+  <div class="card">
+    <h3>Today's Sales</h3>
+    <table id="salesTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody id="salesTableBody"></tbody>
+
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="js/script.js?v=6"></script>
+</body>
+</html>

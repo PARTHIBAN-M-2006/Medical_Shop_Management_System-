@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h2>Admin Dashboard</h2>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Daily Report</h3>
+    <table id="dailyTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Product</th>
+          <th>Sold</th>
+          <th>Date</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="dailyBody">
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Monthly Report</h3>
+    <table id="monthlyTable">
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Product</th>
+          <th>Quantity Sold</th>
+          <th>Total Amount</th>
+        </tr>
+      </thead>
+      <tbody id="monthlyBody">
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Yearly Report</h3>
+    <table id="yearlyTable">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Product</th>
+          <th>Quantity Sold</th>
+          <th>Total Amount</th>
+        </tr>
+      </thead>
+      <tbody id="yearlyBody">
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="js/script.js?v=9"></script>
+</body>
+</html>
