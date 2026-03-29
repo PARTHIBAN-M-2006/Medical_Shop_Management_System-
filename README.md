@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-# Medical-Shop-Management-System-
+
 =======
 # Medical Shop Management System 🏥
 
